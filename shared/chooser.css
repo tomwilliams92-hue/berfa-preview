@@ -1,7 +1,7 @@
 /* Hallmark · shape: Comparison list · genre: modern-minimal · theme: custom · surface: absolute-white · job: choose a design · display: Inter · body: Inter
  * critique: a working page for one decision; each design is a picture, what it suits and a choice, nothing else
  */
-/* Hallmark · waive 79 · nav.four fills the first screen · four linked pictures sit straight under the page head, which the check does not count */
+/* Hallmark · waive 79 · nav.four fills the first screen · six linked pictures sit straight under the page head, which the check does not count */
 /* Hallmark · waive 26b · chooser radios and copy button · no control on this page is ever disabled, so there is no disabled look to draw */
 /* Chooser page only. Colours and spacing come from base.css tokens. */
 html{scroll-padding-bottom:calc(var(--s9) + env(safe-area-inset-bottom))}
@@ -46,6 +46,6 @@ html{scroll-padding-bottom:calc(var(--s9) + env(safe-area-inset-bottom))}
 .toast{position:fixed;left:50%;bottom:calc(var(--s9) + env(safe-area-inset-bottom));transform:translate(-50%,var(--s4));opacity:0;pointer-events:none;background:var(--charcoal);color:var(--white);padding:var(--s3) var(--s4);z-index:60;width:max-content;max-width:calc(100% - var(--s6));transition:opacity .2s,transform .2s var(--in)}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (hover:hover){.shot .wide,.shot .tall{transition:transform .4s var(--in)}.shot:hover .tall{transform:translateY(calc(var(--s3)*-1))}}
-@media (min-width:760px){.four ul{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--s5)}.shot{padding:0 25% 0 0}.shot .tall{display:block}.top{grid-template-columns:auto minmax(0,1fr);gap:var(--s7);padding-block:var(--s8)}.opt .btn{width:auto}}
+@media (min-width:760px){.four ul{grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--s5)}.shot{padding:0 25% 0 0}.shot .tall{display:block}.top{grid-template-columns:auto minmax(0,1fr);gap:var(--s7);padding-block:var(--s8)}.opt .btn{width:auto}}
 @media (min-width:1000px){.opt{grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:var(--s7);padding-block:var(--s8)}}
 @media (prefers-reduced-motion:reduce){.toast,.shot img,.ch span{transition:none!important}}
