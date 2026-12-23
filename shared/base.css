@@ -1,0 +1,95 @@
+/* Hallmark · shape: Shared parts · genre: editorial · theme: custom · surface: absolute-white · job: get a price · display: Inter · body: Inter
+ * critique: parts used by all four directions and the chooser; each direction carries its own stamp in d/<n>.css
+ */
+/* Hallmark · waive 7b · white token from the client brand palette · the shared tokens carry the client's eight brand colours unchanged, white among them */
+/* Berfa Garden Services: parts shared by all four directions. Each direction sets its own tokens in d/<n>.css. */
+@font-face{font-family:"Inter";src:url("fonts/Inter-Variable.woff2") format("woff2");font-weight:100 900;font-display:swap}
+:root{
+  --font-body:"Inter",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --berfa:#008800;--deep:#007A00;--hedge:#0E3B12;--sun:#F6E223;--charcoal:#2B2B2B;--stone:#5E625C;--leaf:#EDF5EC;--white:#FFFFFF;--error:#B3261E;
+  --s1:4px;--s2:8px;--s3:12px;--s4:16px;--s5:24px;--s6:32px;--s7:48px;--s8:64px;--s9:96px;--s10:128px;
+  --in:cubic-bezier(.16,1,.3,1);--out:cubic-bezier(.7,0,.84,0);--across:cubic-bezier(.65,0,.35,1);
+  --paper:var(--white);--ink:var(--charcoal);--muted:var(--stone);--rule:rgb(43 43 43 / .16);--accent:var(--berfa);--accent-ink:var(--white);--focus:var(--berfa);
+  --max:1328px;--gutter:20px;--gap:var(--s9);--bar:48px;--head:72px;
+}
+@media (min-width:760px){:root{--gutter:32px}}
+@media (min-width:1100px){:root{--gutter:56px;--gap:var(--s10)}}
+*,*::before,*::after{box-sizing:border-box}
+html,body{margin:0;overflow-x:clip}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:calc(var(--head) + 16px)}
+@media (max-width:899px){html{scroll-padding-bottom:calc(var(--s9) + var(--s7) + env(safe-area-inset-bottom))}}
+body{font-family:var(--font-body);font-size:18px;line-height:1.6;color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+h1,h2,h3,h4,p,ul,ol,dl,dd,figure,blockquote,fieldset{margin:0;padding:0}
+ul,ol{list-style:none}
+fieldset{border:0;min-width:0}
+img,svg,video{display:block;max-width:100%}
+img{height:auto}
+button,input,select,textarea{font:inherit;color:inherit;letter-spacing:inherit}
+button{background:none;border:0;padding:0;cursor:pointer}
+a{color:inherit}
+h1,h2,h3{font-weight:800;letter-spacing:-.03em;line-height:1.05;overflow-wrap:break-word;min-width:0;text-wrap:balance}
+h3{letter-spacing:-.02em;line-height:1.2}
+p{text-wrap:pretty}
+:focus-visible{outline:3px solid var(--focus);outline-offset:3px}
+.wrap{width:100%;max-width:calc(var(--max) + var(--gutter)*2);margin-inline:auto;padding-inline:var(--gutter)}
+.num{font-variant-numeric:tabular-nums}
+.vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+.skip{position:absolute;left:var(--s4);top:-80px;z-index:90;background:var(--white);color:var(--charcoal);padding:var(--s3) var(--s4)}
+.skip:focus{top:var(--s4)}
+.lk{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 100%/100% 1px no-repeat;padding-bottom:2px;transition:background-size .2s var(--across)}
+@media (hover:hover){.lk:hover{background-size:0 1px;background-position:100% 100%}}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:var(--s3);min-height:52px;padding:var(--s3) var(--s5);background:var(--accent);color:var(--accent-ink);font-weight:700;text-decoration:none;text-align:center;line-height:1.2;transition:transform .12s var(--in),background-color .2s var(--across),color .2s var(--across)}
+.btn:active{transform:scale(.97)}
+.btn .ar{width:18px;height:18px;flex:none;transition:transform .15s var(--in)}
+@media (hover:hover){.btn:hover .ar{transform:translateX(4px)}}
+.photo{overflow:hidden;position:relative}
+.photo img{width:100%;height:100%;object-fit:cover;transition:transform .4s var(--in)}
+@media (hover:hover){a:hover .photo img,.photo.zoom:hover img{transform:scale(1.04)}}
+
+/* preview strip: only in this comparison, not on the real site */
+.sw{background:var(--charcoal);color:var(--white);font-size:14px;line-height:1.3;position:relative;z-index:60}
+.sw-in{display:flex;align-items:center;gap:var(--s4);min-height:var(--bar);padding-inline:var(--gutter)}
+.sw b{font-weight:600}
+.sw a,.sw button{min-height:44px;display:inline-flex;align-items:center;color:var(--white);text-decoration:none;white-space:nowrap}
+.sw .sp{flex:1}
+.sw .pick{background:var(--white);color:var(--charcoal);font-weight:700;padding-inline:var(--s4);min-height:44px}
+.sw .long{display:none}
+@media (hover:hover){.sw a:hover{text-decoration:underline;text-underline-offset:4px}}
+@media (min-width:760px){.sw .long{display:inline-flex}}
+@media (max-width:759px){.sw-in{gap:var(--s3)}}
+.sw--end{position:relative}
+
+/* phone action bar */
+.pb{position:sticky;bottom:0;z-index:40;display:grid;grid-template-columns:auto 1fr;background:var(--paper);border-top:1px solid var(--rule);padding:var(--s2) var(--s4) calc(var(--s2) + env(safe-area-inset-bottom));gap:var(--s2)}
+:where(html.has-js) .pb{position:fixed;inset:auto 0 0 0;transform:translateY(110%);visibility:hidden;transition:transform .25s var(--in),visibility 0s .25s}
+.pb.on{transform:none;visibility:visible;transition:transform .25s var(--in)}
+.pb:focus-within{z-index:70}
+.pb .btn{min-height:48px;padding-block:var(--s2)}
+.pb .call{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--rule)}
+@media (min-width:900px){.pb{display:none}}
+
+/* before and after */
+.ba{position:relative;overflow:hidden;aspect-ratio:570/324;background:var(--leaf);touch-action:pan-y}
+.ba img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.ba .af{clip-path:inset(0 0 0 var(--at,50%))}
+.ba i{position:absolute;top:0;bottom:0;left:var(--at,50%);width:3px;margin-left:-1.5px;background:var(--white)}
+.ba i::after{content:"";position:absolute;top:50%;left:50%;width:44px;height:44px;translate:-50% -50%;background:var(--white) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232B2B2B' stroke-width='2'%3E%3Cpath d='M9 6l-6 6 6 6M15 6l6 6-6 6'/%3E%3C/svg%3E") center/22px no-repeat}
+.ba input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.ba:has(input:focus-visible){outline:3px solid var(--focus);outline-offset:3px}
+.ba span{position:absolute;bottom:0;background:var(--charcoal);color:var(--white);font-size:14px;font-weight:600;padding:var(--s1) var(--s3);pointer-events:none}
+.ba .t1{left:0}.ba .t2{right:0}
+
+/* small movements: only when scripts and motion are allowed */
+:where(html.has-js).m [data-rise] .w{display:inline-block;overflow:hidden;vertical-align:top;padding-bottom:.14em;margin-bottom:-.14em}
+:where(html.has-js).m [data-rise] .w>span{display:inline-block;transform:translateY(112%);transition:transform .7s var(--in);transition-delay:calc(var(--i)*45ms)}
+:where(html.has-js).m [data-rise].in .w>span{transform:none}
+:where(html.has-js).m [data-lift]{opacity:0;transform:translateY(24px);transition:opacity .6s var(--in),transform .6s var(--in);transition-delay:calc(var(--i,0)*50ms)}
+:where(html.has-js).m [data-lift].in{opacity:1;transform:none}
+:where(html.has-js).m [data-wipe]{clip-path:inset(0 0 100% 0);transition:clip-path .85s var(--across)}
+:where(html.has-js).m [data-wipe].in{clip-path:inset(0)}
+:where(html.has-js).m [data-wipe="side"]{clip-path:inset(0 100% 0 0)}
+:where(html.has-js).m [data-wipe="side"].in{clip-path:inset(0)}
+@view-transition{navigation:auto}
+::view-transition-old(root){animation-duration:.15s}
+::view-transition-new(root){animation-duration:.25s}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition-duration:.01ms!important;transition-delay:0s!important;animation-duration:.01ms!important;animation-iteration-count:1!important}}

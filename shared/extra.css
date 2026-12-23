@@ -1,0 +1,31 @@
+/* The moving reviews strip and the plus sign, used by more than one design. */
+.strip{overflow-x:auto;scroll-snap-type:x proximity;scrollbar-width:thin}
+.strip-t{display:flex;width:max-content;gap:var(--s6);padding-inline:var(--gutter)}
+.strip-t>*{flex:none;scroll-snap-align:start}
+.strip-t>[aria-hidden]{display:none}
+.strip-b{min-height:44px;padding:var(--s2) var(--s4);background:transparent;color:inherit;border:1px solid currentColor;font-weight:600;font-size:16px;display:none}
+html.m .strip{overflow:clip;scroll-snap-type:none}
+html.m .strip-t>[aria-hidden]{display:block}
+html.m .strip-t{padding-inline:0;animation:strip 60s linear infinite}
+html.m .strip-t>*{margin:0}
+html.m .strip:hover .strip-t,html.m .strip:focus-within .strip-t{animation-play-state:paused}
+/* Paused: the strip becomes one you can swipe or scroll yourself, so no review is out of reach. */
+html.m .strip.off{overflow-x:auto}
+html.m .strip.off .strip-t{animation:none;padding-inline:var(--gutter)}
+html.m .strip.off .strip-t>[aria-hidden]{display:none}
+html.m .strip-b{display:inline-flex;align-items:center}
+@keyframes strip{to{transform:translateX(calc(-50% - var(--s6)/2))}}
+.plus{width:18px;height:18px;flex:none;position:relative}
+.plus::before,.plus::after{content:"";position:absolute;inset:8px 0;background:currentColor;transition:transform .25s var(--across)}
+.plus::after{transform:rotate(90deg)}
+details[open]>summary .plus::after{transform:rotate(0)}
+summary{cursor:pointer;list-style:none;display:flex;align-items:center;gap:var(--s4);min-height:56px}
+summary::-webkit-details-marker{display:none}
+summary span:first-child{flex:1}
+dialog.menu{overscroll-behavior:contain;border:0;padding:0;margin:0;max-width:none;max-height:none;color:var(--ink);background:var(--paper)}
+dialog.menu ol,ul.areas,ul.social{list-style:none;margin:0;padding:0}
+dialog.menu a{text-decoration:none}
+.menu-x{min-height:48px;padding:var(--s2) var(--s4);background:transparent;color:inherit;border:1px solid currentColor;font-weight:600;font-size:16px}
+.social .lk,.menu-ft .lk,.rating .lk{display:inline-flex;align-items:center;min-height:44px}
+.rv,.pair{margin:0}.rv blockquote{margin:0}
+.rating .lk{gap:.35em}
