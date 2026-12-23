@@ -1,0 +1,38 @@
+/* Hallmark · shape: Comparison list · genre: modern-minimal · theme: custom · surface: absolute-white · job: compare three sections · display: Inter · body: Inter
+ * critique: pictures at one scale do the comparing; words only say what each does well
+ */
+/* Hallmark · waive 83 · .pair pictures · this page exists to compare pictures of three sections, so pictures are its content */
+.compare .fine a{display:inline-flex;align-items:center;min-height:44px}
+.compare button:disabled{opacity:.5;cursor:not-allowed}
+.tools{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);align-items:center}
+.compare fieldset{border:0;padding:0;margin:0;min-width:0}
+.cmp{padding-block:var(--s8);border-top:1px solid var(--rule);scroll-margin-top:var(--s4)}
+.cmp>h2{font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:var(--s6)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--s7) var(--s6);align-items:start}
+.pair figure{margin:0;min-width:0;display:grid;gap:var(--s4)}
+.pair h3{font-size:20px;letter-spacing:-.01em;margin-bottom:var(--s2)}
+.pair figcaption p{max-width:56ch;color:var(--stone)}
+.pair figure>a{display:block;color:var(--deep);font-weight:600}
+.pair img{width:100%;height:auto;border:1px solid var(--rule)}
+.pair .go{display:flex;align-items:center;min-height:44px;text-decoration:underline;text-underline-offset:4px}
+.v-phone{display:none}
+@media (max-width:700px){html:not(.has-js) .v-phone{display:block}html:not(.has-js) .v-computer{display:none}}
+.is-phone .v-phone{display:block}.is-phone .v-computer{display:none}
+.compare .top{grid-template-columns:minmax(0,1fr);gap:var(--s5);justify-items:start}
+.has-js .seg{display:inline-flex;border:1px solid var(--stone)}
+.seg .ch span{padding-inline:var(--s5)}
+.picks .ch{display:block}
+.picks .ch+.ch{border-left:0}
+.picks .ch span{justify-content:flex-start;text-align:left;padding:var(--s2) var(--s4);border:1px solid var(--stone);margin-top:var(--s2)}
+.picks .ch input:checked+span{border-color:var(--hedge)}
+.dec .nt{display:block;margin-top:var(--s5);font-weight:700}
+.dec textarea{display:block;box-sizing:border-box;width:100%;margin-top:var(--s2);padding:var(--s3);font:inherit;font-size:16px;line-height:1.5;border:1px solid var(--stone);border-radius:0;background:var(--white);color:var(--charcoal);resize:vertical}
+.is-phone .pair img{max-width:390px}
+.dec{display:grid;gap:var(--s5);margin-top:var(--s6)}
+.dec>p{max-width:62ch}
+.dec legend{font-weight:700;margin-bottom:var(--s3);padding:0}
+@media (min-width:900px){.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair .mix{grid-column:1/-1}.pair>figure:not(.mix) figcaption{min-height:96px}
+.is-phone .pair{grid-template-columns:repeat(3,minmax(0,1fr))}.is-phone .pair .mix{grid-column:auto}.is-phone .pair>figure figcaption{min-height:152px}
+.dec{grid-template-columns:minmax(0,2fr) minmax(0,3fr);gap:var(--s7)}}
+.compare .ch:has(input:focus-visible){outline:3px solid var(--charcoal);outline-offset:3px;z-index:1}
+.compare .ch input:focus-visible+span{outline:0}
