@@ -18,7 +18,7 @@
   }
   function start(){b.hidden=false;setTimeout(function(){load(fr[1])},1200);setInterval(next,7000)}
   if(document.readyState==='complete')start();else addEventListener('load',start);
-  b.addEventListener('click',function(){stopped=!stopped;reel.classList.toggle('stop',stopped);b.classList.toggle('off',stopped);b.setAttribute('aria-label',stopped?'Play photos':'Pause photos')});
+  b.addEventListener('click',function(){stopped=!stopped;reel.classList.toggle('stop',stopped);b.classList.toggle('off',stopped);b.setAttribute('aria-label',document.documentElement.lang==='cy'?(stopped?'Ailgychwyn y lluniau':'Oedi’r lluniau'):(stopped?'Play photos':'Pause photos'))});
 
   if(!B.film)return;
   var g=gsap,vh=function(n){return function(){return innerHeight*n}};

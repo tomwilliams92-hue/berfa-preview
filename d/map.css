@@ -1,0 +1,90 @@
+/* Areas map (src/areamap.py). Load after d/6c.css. Spacing only from the base.css scale. */
+:root{--am-brd:rgb(14 59 18 / .16);--am-coast:rgb(14 59 18 / .62);--am-isle:rgb(0 136 0 / .24);--am-isle-on:rgb(0 136 0 / .42);--am-ring:rgb(0 136 0 / .4)}
+.am-g{display:grid;gap:var(--s7);margin-top:var(--s7)}
+.am-fig{margin:0;min-width:0}
+.am-map{position:relative;aspect-ratio:640/500;margin-inline:calc(var(--gutter)*-1)}
+.am-map svg{display:block;width:100%;height:100%}
+.am-fig figcaption{margin-top:var(--s3);font-size:12px;line-height:1.5;color:var(--muted);max-width:64ch}
+
+/* the drawing: land in Leaf Tint, sea is the page, one coast line, hairline county borders */
+.am-fill{fill:var(--leaf)}
+.am-brd{fill:none;stroke:var(--am-brd);stroke-width:1;vector-effect:non-scaling-stroke}
+.am-coast{fill:none;stroke:var(--am-coast);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.am-monf{fill:var(--am-isle);transition:fill .2s var(--across)}
+.am-monf.on{fill:var(--am-isle-on)}
+
+/* places: sit over the drawing, placed by real latitude and longitude (see pos() in areamap.py) */
+.am-pins{position:absolute;inset:0;pointer-events:none}
+.am-pin{position:absolute;left:var(--x);top:var(--y);width:0;height:0;font-size:12px;line-height:1;color:var(--muted);--o:var(--s2)}
+.am-pin i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;background:var(--white);border:2px solid var(--stone)}
+.am-pin b{position:absolute;white-space:nowrap;font-weight:600}
+.am-e b{left:var(--o);top:0;transform:translateY(-50%)}
+.am-n b{left:0;bottom:var(--o);transform:translateX(-50%)}
+.am-s b{left:0;top:var(--o);transform:translateX(-50%)}
+.am-se b{left:var(--s1);top:var(--o)}
+.am-sw b{right:var(--s1);top:var(--o)}
+.am-ne b{left:var(--s1);bottom:var(--o)}
+.am-nw b{right:var(--s1);bottom:var(--o)}
+.am-c b{left:0;top:0;transform:translate(-50%,-50%)}
+
+/* the places we cover: the only strong colour on the map */
+.am-pin[data-town]{pointer-events:auto;font-size:14px;color:var(--hedge);--o:var(--s3)}
+.am-pin[data-town] b{font-weight:800;letter-spacing:-.01em;padding-bottom:var(--s1);background:linear-gradient(currentColor,currentColor) 0 100%/0 2px no-repeat;transition:background-size .2s var(--across)}
+.am-pin[data-town] i{left:-8px;top:-8px;width:16px;height:16px;background:var(--berfa);border:3px solid var(--white);transition:transform .2s var(--in)}
+.am-pin[data-town] i::after{content:"";position:absolute;inset:-8px;border-radius:50%;border:2px solid var(--am-ring);opacity:0;transform:scale(.6);transition:opacity .2s var(--across),transform .2s var(--in)}
+.am-home{--o:var(--s4)}
+.am-home.am-sw b{right:var(--s5);top:var(--s2)}
+@media (max-width:599px){.am-wide{display:none}}
+@media (min-width:600px){.am-home.am-sw b{right:var(--s7)}}
+.am-pin.am-home i{left:-12px;top:-12px;width:24px;height:24px;border-width:4px}
+.am-home i::after{opacity:1;transform:none}
+.am-pin.on b{background-size:100% 2px}
+.am-pin.on i{transform:scale(1.12)}
+.am-pin.on i::after{opacity:1;transform:scale(1.2)}
+
+/* list beside the map */
+.am-lead{font-size:20px;line-height:1.5;max-width:28em;margin:0}
+.am-list{list-style:none;margin:var(--s5) 0 0;padding:0;border-top:1px solid var(--rule)}
+.am-list li{border-bottom:1px solid var(--rule)}
+.am-list li,.am-list button{display:flex;align-items:center;gap:var(--s4);min-height:64px;padding:var(--s3) 0}
+.am-list li.is-b{display:block;min-height:0;padding:0}
+.am-list button{width:100%;border:0;background:none;font:inherit;color:inherit;text-align:left;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.am-nm{font-size:clamp(24px,2.4vw,32px);font-weight:800;letter-spacing:-.03em;line-height:1.1;padding-bottom:var(--s1);background:linear-gradient(var(--berfa),var(--berfa)) 0 100%/0 3px no-repeat;transition:background-size .25s var(--across)}
+.on>.am-nm,.on>button>.am-nm,[aria-pressed="true"]>.am-nm{background-size:100% 3px}
+.am-key{flex:none;display:grid;place-items:center;width:32px;height:32px}
+.am-key::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--berfa);transition:transform .2s var(--in)}
+.am-key.am-home::before{width:16px;height:16px;outline:2px solid var(--am-ring);outline-offset:4px}
+.am-key.am-isle::before{width:24px;height:16px;border-radius:var(--s1);background:var(--am-isle);border:2px solid var(--am-coast)}
+.on>.am-key::before,.on>button>.am-key::before{transform:scale(1.15)}
+
+.am-out{font-size:20px;line-height:1.4;font-weight:700;max-width:26em;margin:var(--s6) 0 0}
+.am-act{display:flex;flex-wrap:wrap;align-items:center;gap:var(--s3) var(--s5);margin:var(--s4) 0 0}
+.am-tel{display:inline-flex;align-items:center;min-height:56px;padding-inline:var(--s5);border:2px solid var(--hedge);border-radius:var(--pill);color:var(--hedge);font-size:20px;font-weight:800;text-decoration:none;transition:background-color .2s var(--across),color .2s var(--across),transform .12s var(--in)}
+.am-tel:hover{background:var(--hedge);color:var(--white)}
+.am-tel:active{transform:scale(.97)}
+.am-act .lk{display:inline-flex;align-items:center;min-height:44px;font-weight:700}
+
+@media (min-width:600px){
+  .am-pin{font-size:14px}
+  .am-pin[data-town]{font-size:16px}
+  .am-coast{stroke-width:1.6}
+}
+@media (min-width:900px){
+  .am-g{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:center}
+  .am-map{margin-inline:0}
+  .am-coast{stroke-width:1.25}
+}
+
+/* first show, once: the coast draws, the land settles, the covered area comes up, then the places.
+   Only when motion.js has switched motion on (html.m) and map.js is running (.am-js).
+   The timings sit on the shown state, so hiding the map at load never plays as a movement. */
+.m .am-js .am-coast{stroke-dasharray:1;stroke-dashoffset:1}
+.m .am-js .am-fill,.m .am-js .am-brd,.m .am-js .am-cov,.m .am-js .am-pin{opacity:0}
+.m .am-js .am-pin{transform:translateY(8px)}
+.m .am-js .is-in .am-coast{stroke-dashoffset:0;transition:stroke-dashoffset 1.5s var(--across)}
+.m .am-js .is-in .am-fill,.m .am-js .is-in .am-brd{opacity:1;transition:opacity .8s var(--across) .4s}
+.m .am-js .is-in .am-cov{opacity:1;transition:opacity .6s var(--across) 1.2s,fill .2s var(--across)}
+.m .am-js .is-in .am-pin{opacity:1;transform:none;transition:opacity .4s var(--in),transform .4s var(--in);transition-delay:calc(1.5s + var(--n,0)*70ms)}
+@media (prefers-reduced-motion:reduce){
+  .am-pin b,.am-pin i,.am-pin i::after,.am-monf,.am-nm,.am-key::before,.am-tel{transition:none}
+}

@@ -27,3 +27,20 @@
   if(!b||!e||!('IntersectionObserver' in window))return;
   new IntersectionObserver(function(x){b.classList.toggle('rest',x[0].isIntersecting)}).observe(e);
 })();
+/* Heading layouts A, B and C for comparing on the preview: bar buttons, remembered on this device, or #hl-b in the address. */
+(() => {
+  const btns = document.querySelectorAll('[data-hl]'); if (!btns.length) return;
+  const fromHash = () => (location.hash.match(/^#hl-([abc])$/) || [])[1];
+  let saved; try { saved = (String(localStorage.getItem('berfaHl')).match(/^[abc]$/) || [])[0]; } catch (e) {}
+  const set = (v, keep) => {
+    document.body.classList.remove('hl-a', 'hl-b', 'hl-c'); document.body.classList.add('hl-' + v);
+    btns.forEach(b => b.setAttribute('aria-pressed', b.dataset.hl === v));
+    if (!keep) return;
+    try { localStorage.setItem('berfaHl', v); } catch (e) {}
+    history.replaceState(null, '', '#hl-' + v);
+    if (window.ScrollTrigger) window.ScrollTrigger.refresh();
+  };
+  set(fromHash() || saved || 'b');
+  btns.forEach(b => b.addEventListener('click', () => set(b.dataset.hl, true)));
+  addEventListener('hashchange', () => { const v = fromHash(); if (v) set(v); });
+})();

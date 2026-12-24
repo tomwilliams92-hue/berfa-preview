@@ -1,7 +1,7 @@
 /* Hallmark · design 6 with three sections from design 4 · theme: Berfa brand (by request) · extends d/6.css, tokens there */
 /* critique: one bright accent per dark panel, panels keep design 6's inset and radius */
 :root{--veil6:rgb(14 59 18/.8);--on3:rgb(255 255 255/.28)}
-.d6b .towns,.big,.fin-c{--focus:var(--sun)}
+.big,.fin-c{--focus:var(--sun)}
 /* Reviews: one big review on wet grass, the moving strip under it */
 .d6b main>.reviews{padding-top:0}
 .big{position:relative;isolation:isolate;overflow:hidden;border-radius:var(--r1);background:var(--hedge);color:var(--on);min-height:min(88svh,820px);padding:clamp(40px,6vw,96px) clamp(20px,5vw,80px);display:flex;flex-direction:column;justify-content:space-between;gap:var(--s8)}
@@ -10,6 +10,13 @@
 .big-bg::after{content:"";position:absolute;inset:0;background:var(--veil6)}
 .big-h{display:flex;flex-wrap:wrap;align-items:end;justify-content:space-between;gap:var(--s4) var(--s6)}
 .big a{color:var(--on)}
+.big a.gcard{color:var(--ink)}
+.big .stars{--g-off:var(--g-off-d);font-size:24px}
+.big .rv-top{margin-bottom:var(--s5)}
+.big .rv-top .gb-g{width:32px;height:32px;padding:var(--s1);background:var(--white);border-radius:var(--pill)}
+.fin .soc{margin-top:var(--s4)}
+.fin .soc a{color:var(--on);box-shadow:inset 0 0 0 1px var(--on3)}
+.fin .lang{color:var(--on)}
 .rv-big{margin:0}
 .rv-big blockquote{margin:0}
 .big .rv-big blockquote p{color:var(--on);font-size:clamp(24px,3.1vw,46px);line-height:1.3;font-weight:700;letter-spacing:-.025em;max-width:30ch;margin:0}
@@ -18,15 +25,6 @@
 .rv-big figcaption span{color:var(--on2)}
 .d6b .rv-h{margin-top:clamp(32px,4vw,64px);align-items:center}
 .d6b .rv-h h3{font-size:24px;letter-spacing:-.02em;margin:0}
-/* Where we work: the places as one big line */
-.d6b .tw h2{font-size:24px;letter-spacing:-.02em;margin-bottom:var(--s5)}
-.d6b .tw .tw-big{font-size:clamp(32px,4.4vw,64px);line-height:1.15;letter-spacing:-.035em;font-weight:800;max-width:20ch;margin:0;color:var(--on)}
-.tw-big b{color:var(--sun);font-weight:800}
-.d6b .tw .tw-p{max-width:34em}
-.tw-b{display:grid;gap:var(--s4);justify-items:start;align-content:end}
-.d6b .tw .tw-b p{font-size:24px;line-height:1.35;font-weight:700;max-width:20ch;margin:0;color:var(--on)}
-.tw-tel{display:inline-flex;align-items:center;justify-content:center;min-height:64px;padding-inline:var(--s6);border-radius:var(--pill);background:var(--sun);color:var(--hedge);font-size:24px;font-weight:800;text-decoration:none;transition:background-color .2s,transform .12s}
-.tw-tel:active{transform:scale(.97)}
 /* The ending: words on green, flowers beside it, and the footer inside */
 .fin{padding:0 var(--in-m) var(--in-m)}
 .fin-c{display:grid;grid-template-columns:minmax(0,1fr);background:var(--hedge);color:var(--on);border-radius:var(--r1);overflow:hidden}
@@ -40,7 +38,6 @@
 .fin-b .social{display:flex;flex-wrap:wrap;gap:0 var(--s5)}.fin .fin-b .lk{background:none;padding:0;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}.fin .fin-b .lk:hover{text-decoration-color:transparent}.fin-b .social+.legal{margin-top:var(--s5)}.d6b .strip-b{border-radius:var(--pill);padding-inline:var(--s5)}.fin-b .legal{color:var(--on2);font-size:16px;max-width:60ch}
 .fin-p{position:relative;min-height:260px;overflow:hidden}
 .fin-p img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-@media (hover:hover){.tw-tel:hover,.fin .btn:hover{background:var(--white);color:var(--hedge)}}
-@media (min-width:900px){.d6b .tw{grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:var(--s8)}.fin-c{grid-template-columns:minmax(0,11fr) minmax(0,9fr)}}
+@media (hover:hover){.fin .btn:hover{background:var(--white);color:var(--hedge)}}
+@media (min-width:900px){.fin-c{grid-template-columns:minmax(0,11fr) minmax(0,9fr)}}
 @media (max-width:899px){.fin-p{order:-1}.big{min-height:0;gap:var(--s7)}}
-@media (prefers-reduced-motion:reduce){.tw-tel{transition:none}}

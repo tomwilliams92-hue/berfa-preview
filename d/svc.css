@@ -1,0 +1,154 @@
+/* Hallmark · the three service pages (garden maintenance, garden clearance, landscaping and design) · theme: Berfa brand (by request) · extends d/6.css, d/6b.css and d/6c.css, tokens there */
+/* critique: nine sections, nine shapes (photo hero, text beside photo, dark numbered panel, photo mosaic, one large quote, ticked list with a side note, slider, three ruled rows, accordion). One quiet moment: the line beside the steps draws as you scroll. Everything else is Layer 1. */
+
+.svc main>.sh{position:relative;isolation:isolate;overflow:clip;padding:0;display:flex;align-items:flex-end;min-height:clamp(560px,88dvh,860px);background:var(--hedge);color:var(--on);--focus:var(--white)}
+.sh-bg{position:absolute;inset:0;z-index:-1}
+.sh-bg img{width:100%;height:100%;object-fit:cover}
+.sh-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(var(--sh1) 7%,var(--sh2) 16%,var(--sh0) 34%),linear-gradient(to top,var(--sh1),var(--sh2) 46%,var(--sh0) 78%)}
+.sh-in{width:100%;display:grid;gap:var(--s4);padding-inline:max(var(--gutter),(100% - var(--max))/2);padding-block:calc(var(--head) + var(--s3)) var(--s6)}
+.sh h1{font-size:clamp(34px,min(6.4vw,11vh),96px);max-width:11em}
+.sh-t p{color:inherit;font-size:clamp(17px,1.7vw,24px);line-height:1.4;font-weight:500;max-width:30em;margin-top:var(--s4)}
+.sh-t .acts{margin-top:var(--s5)}
+.sh .lk{color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
+/* soft dark patch behind the small trail, so it reads over a bright photo without darkening the rest */
+.crumb{position:relative}
+.crumb::before{content:"";position:absolute;z-index:-1;inset:-32px -40% -32px calc(var(--gutter)*-1);background:radial-gradient(ellipse 100% 50% at 0% 50%,var(--sh1) 45%,var(--sh2) 72%,var(--sh0));pointer-events:none}
+.crumb ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font-size:15px;font-weight:500}
+.crumb li{display:flex;align-items:center;gap:var(--s2);min-height:44px}
+.crumb li+li::before{content:"/";opacity:.6}
+.crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
+.crumb a:hover{text-decoration-thickness:2px}
+@media (min-width:900px){
+  .sh-bg::after{background:radial-gradient(ellipse 70% 76% at 0% 70%,var(--sh1),var(--sh2) 52%,var(--sh0)),linear-gradient(var(--sh1) 7%,var(--sh2) 15%,var(--sh0) 30%),linear-gradient(to top,var(--sh2) 10%,var(--sh0) 40%)}
+  .sh-in{gap:var(--s5);padding-bottom:var(--s8)}
+}
+
+/* shared text measure for the long-copy sections */
+.svc :is(.ap-t,.ex-t,.care-t,.dif-t,.hb)>p{color:var(--muted);max-width:34em}
+.svc :is(.ap-t,.ex-t,.care-t,.dif-t)>p+p{margin-top:var(--s4)}
+.svc :is(.ap-t,.ex-t,.care-t,.dif-t,.inc-l)>h2{margin-bottom:var(--s6);max-width:12em}
+.svc .ap-t>.lead{color:var(--ink);max-width:24em}
+.svc main p .lk{font-weight:600;color:var(--deep)}
+.svc .sh p .lk,.svc .end p .lk{color:inherit}
+
+/* approach: words beside one tall photo */
+.ap{display:grid;gap:var(--s7)}
+.ap-p{border-radius:var(--r1);aspect-ratio:4/3}
+@media (min-width:900px){
+  .ap{grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:var(--s8);align-items:center}
+  .ap-p{aspect-ratio:4/5}
+}
+
+/* how a job runs: dark panel, numbered, with a line that draws down the side */
+.svc main>.st{padding:0 var(--in-m)}
+.svc main>.st+.sr{margin-top:var(--in-m)}
+.st-c{display:grid;gap:var(--s7);background:var(--deep);color:var(--white);border-radius:var(--r1);padding:clamp(40px,6vw,96px) clamp(20px,5vw,80px);--focus:var(--white)}
+.steps{list-style:none;position:relative;display:grid;padding-left:var(--s5);border-left:2px solid color-mix(in srgb,var(--white) 22%,transparent)}
+.steps::before{content:"";position:absolute;left:-2px;top:0;bottom:0;width:2px;background:var(--sun);transform-origin:top}
+.steps li{display:grid;grid-template-columns:auto 1fr;gap:var(--s4);padding-block:var(--s5)}
+.steps li+li{border-top:1px solid color-mix(in srgb,var(--white) 22%,transparent)}
+.steps .n{font-size:clamp(40px,5vw,64px);font-weight:700;line-height:.9;letter-spacing:-.04em;color:var(--sun);font-variant-numeric:tabular-nums;min-width:1.1em}
+.steps h3{font-size:clamp(22px,2.2vw,28px)}
+.steps p{color:var(--on2);margin-top:var(--s2);max-width:32em}
+.svc .steps p .lk{color:inherit}
+@media (min-width:900px){
+  .st-c{grid-template-columns:5fr 7fr;gap:var(--s8);align-items:start}
+  .st-c>h2{position:sticky;top:calc(var(--barh) + var(--s6))}
+  .steps{padding-left:var(--s7)}
+  .steps li{gap:var(--s6)}
+}
+@media (prefers-reduced-motion:no-preference){
+  @supports (animation-timeline:view()){
+    .steps::before{animation:svc-draw linear both;animation-timeline:view();animation-range:entry 30% cover 72%}
+  }
+}
+@keyframes svc-draw{from{transform:scaleY(0)}to{transform:scaleY(1)}}
+
+/* experience: photos first, then the words */
+.ex{display:grid;gap:var(--s7)}
+.ex-p .photo{border-radius:var(--r2)}
+.ex-p.n1 .photo{aspect-ratio:1;border-radius:var(--r1)}
+.ex-p.n3{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
+.ex-p.n3 .photo{aspect-ratio:4/3}
+.ex-p.n3 .photo:first-child{grid-column:1/-1;aspect-ratio:16/10}
+.ex-p.n2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--s3)}
+.ex-p.n2 .photo{aspect-ratio:3/4}
+@media (min-width:900px){
+  .ex{grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:var(--s8);align-items:center}
+}
+
+/* before and after */
+.svc .pair{width:100%;max-width:640px}
+.svc .pair .ba{border-radius:var(--r2)}
+.svc .pair figcaption{color:var(--muted);font-weight:500;font-size:16px}
+.ex-ba .pair{max-width:none}
+
+/* the page's own Google review, set large */
+.svc main>.sr{margin-inline:var(--in-m);background:var(--pale);border-radius:var(--r1);padding-block:clamp(48px,6vw,96px)}
+.sr-q blockquote p{font-size:clamp(22px,2.7vw,40px);line-height:1.28;font-weight:600;letter-spacing:-.025em;color:var(--ink);max-width:26em;text-wrap:balance}
+.sr-q.long blockquote p{font-size:clamp(20px,2vw,28px);line-height:1.4;letter-spacing:-.015em;max-width:34em;text-wrap:pretty}
+.sr-q figcaption{font-size:16px;margin-top:var(--s5)}
+.sr-q figcaption span{display:block;color:var(--muted);font-weight:400}
+.sr-q .rv-top{margin-bottom:var(--s5)}
+@media (min-width:900px){
+  .sr-q{display:grid;grid-template-columns:minmax(0,3fr) minmax(0,9fr);grid-template-rows:auto 1fr;column-gap:var(--s8);align-items:start}
+  .sr-q .rv-top{grid-column:1;grid-row:1;margin-bottom:var(--s4)}
+  .sr-q figcaption{grid-column:1;grid-row:2;margin-top:0}
+  .sr-q blockquote{grid-column:2;grid-row:1/span 2}
+}
+
+/* what's included: ticked list, with the homes and businesses note beside it */
+.inc{display:grid;gap:var(--s7)}
+.ticks{list-style:none;display:grid;border-top:1px solid var(--rule)}
+.ticks li{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:start;padding-block:var(--s4);border-bottom:1px solid var(--rule);font-weight:500;line-height:1.4}
+.tk{width:24px;height:24px;flex:none;color:var(--berfa)}
+.hb{background:var(--card);border:1px solid var(--rule);border-radius:var(--r1);padding:var(--s6)}
+.svc .hb>h2{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em;line-height:1.1;margin-bottom:var(--s4)}
+.svc .hb>p+p{margin-top:var(--s3)}
+@media (min-width:900px){
+  .inc{grid-template-columns:7fr 5fr;gap:var(--s8);align-items:start}
+  .hb{padding:var(--s7);position:sticky;top:calc(var(--barh) + var(--s6))}
+}
+
+/* customer care: words beside the slider, or on their own in two columns */
+.care{display:grid;gap:var(--s7)}
+@media (min-width:900px){
+  .care{grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:var(--s8);align-items:center}
+  .care .pair{justify-self:end}
+  .care.solo{grid-template-columns:minmax(0,1fr)}
+  .care.solo .care-t{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--s8);align-items:start}
+  .care.solo .care-t>h2{grid-row:1/span 8;margin-bottom:0}
+  .care.solo .care-t>p{grid-column:2}
+}
+
+/* how it differs: the three services as ruled rows, this one marked */
+.cmp{list-style:none;display:grid;margin-top:var(--s7);border-bottom:1px solid var(--rule)}
+.cmp li{display:grid;gap:var(--s3);justify-items:start;padding-block:var(--s5);border-top:1px solid var(--rule)}
+.cmp h3{font-size:clamp(22px,2.2vw,28px)}
+.cmp h3 a{display:inline-flex;align-items:center;min-height:44px;color:inherit;text-decoration:none}
+.cmp h3 a:hover{color:var(--deep)}
+.cmp p{color:var(--muted);max-width:34em}
+.cmp .go{display:inline-flex;align-items:center;gap:var(--s2);min-height:44px;font-weight:600;color:var(--deep)}
+.cmp .go svg{width:18px;height:18px;flex:none;transition:transform .2s cubic-bezier(.2,.7,.2,1)}
+.cmp .go:hover svg{transform:translateX(4px)}
+@media (min-width:900px){
+  .dif-t{display:grid;grid-template-columns:1fr 1fr;column-gap:var(--s8);align-items:start}
+  .svc .dif-t>h2{grid-column:1/-1;max-width:14em}
+  .svc .dif-t>p+p{margin-top:0}
+  .cmp li{grid-template-columns:5fr 8fr 5fr;gap:var(--s6);align-items:center}
+  .cmp li>:last-child{justify-self:end}
+}
+@media (prefers-reduced-motion:reduce){.cmp .go svg{transition:none}}
+
+/* phones: tighter hero so the price button is on the first screen */
+@media (max-width:480px){
+  .sh-t .acts{gap:var(--s2) var(--s5)}
+  .sh-t .acts .btn{width:100%;justify-content:center}
+}
+
+/* Welsh headings run longer: a step smaller, with a wider question column, so they don't stack into a tower */
+@media (min-width:900px){
+  html[lang=cy] .svc :is(.st-c>h2,.ask h2){font-size:clamp(34px,3.9vw,56px)}
+  html[lang=cy] .svc .ask{grid-template-columns:minmax(0,5fr) minmax(0,8fr)}
+  html[lang=cy] .svc .end h2{font-size:clamp(40px,5.4vw,80px);max-width:10em}
+}

@@ -127,4 +127,21 @@
     e.preventDefault(); history.replaceState(history.state, '', a.getAttribute('href')); B.go(t);
     if (!t.hasAttribute('tabindex')) t.setAttribute('tabindex', '-1'); t.focus({ preventScroll: true });
   });
+  /* a link that lands part-way down the page (…#quote): the page is still being laid out when the browser goes there, and now and
+     then it is left at the top. Once everything has loaded, go again, unless the visitor has already started moving about. */
+  (function () {
+    var t, moved = false, on = ['wheel', 'touchstart', 'keydown', 'pointerdown'];
+    try { t = location.hash.length > 1 && d.getElementById(decodeURIComponent(location.hash.slice(1))); } catch (x) {}
+    if (!t) return;
+    var mark = function () { moved = true; };
+    on.forEach(function (k) { addEventListener(k, mark, { passive: true, capture: true }); });
+    var land = function () {
+      on.forEach(function (k) { removeEventListener(k, mark, { capture: true }); });
+      if (moved) return;
+      var was = root.style.scrollBehavior; root.style.scrollBehavior = 'auto'; t.scrollIntoView(); root.style.scrollBehavior = was;
+      if (B.lenis) B.lenis.scrollTo(scrollY, { immediate: true, force: true });
+    };
+    var soon = function () { requestAnimationFrame(function () { requestAnimationFrame(land); }); };
+    if (d.readyState === 'complete') soon(); else addEventListener('load', soon);
+  })();
 })();
