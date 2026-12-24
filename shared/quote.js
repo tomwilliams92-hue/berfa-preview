@@ -195,9 +195,15 @@
   }
 
   /* ---- the five steps ---- */
+  /* the same three drawings as ICONS in src/common.py: change both together */
+  var IC = {
+    maintenance: '<circle cx="8" cy="18.75" r="2.5"/><circle cx="19" cy="18.75" r="2.5"/><path d="M10.5 18.75h6"/><path d="M8 16.25V13h9c1.3 0 2 1.2 2 3.25"/><path d="M12 13v-3a1 1 0 0 1 1-1h3a1 1 0 0 1 1 1v3"/><path d="M8 13L4.5 4.5H1.75"/>',
+    clearance: '<path d="M7.5 11H21l-2.5 5h-8z"/><path d="M2.25 11H7.5"/><circle cx="16.75" cy="19.5" r="2.25"/><path d="M18.5 16l-.74 1.48M10.5 16l-.75 5.75"/><path d="M12.75 11L16.6 5.2"/><path d="M13.6 9.7C12.69 5.22 13.72 3.73 18.75 2.25C19.15 7.48 18.12 8.97 13.6 9.7z"/>',
+    landscaping: '<path d="M2.2 6.8L6.8 2.2"/><path d="M4.5 4.5L15.81 15.81"/><path d="M10.97 16.77L16.77 10.97L19.49 13.69C21.05 15.25 21.33 18.72 20.73 20.73C18.72 21.33 15.25 21.05 13.69 19.49z"/>'
+  };
   var CK = '<svg class="q-ck" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" pathLength="1"/></svg>';
   var tiles = Object.keys(GROUPS).map(function (g) {
-    return '<label class="q-tile"><input type="radio" name="group" value="' + g + '"><span class="q-pic"><img src="' + IMG + GROUPS[g].img + '-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></span><span class="q-tt"><span>' + GROUPS[g].t + '</span>' + CK + '</span></label>';
+    return '<label class="q-tile"><input type="radio" name="group" value="' + g + '"><span class="q-pic"><img src="' + IMG + GROUPS[g].img + '-640.webp" alt="" width="640" height="480" loading="lazy" decoding="async"></span><span class="q-tt"><svg class="q-ic" viewBox="0 0 24 24" width="24" height="24" aria-hidden="true" focusable="false">' + IC[g] + '</svg><span>' + GROUPS[g].t + '</span>' + CK + '</span></label>';
   }).join('');
   var H = [
     '<h3 tabindex="-1">' + tx('h0') + '</h3><fieldset data-f="group"><legend class="vh">' + tx('lg_type') + '</legend><div class="q-tiles">' + tiles + '</div></fieldset><p class="vh q-say" role="status"></p><div class="q-jobs"></div>',

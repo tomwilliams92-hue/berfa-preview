@@ -102,7 +102,7 @@
 .ticks{list-style:none;display:grid;border-top:1px solid var(--rule)}
 .ticks li{display:grid;grid-template-columns:auto 1fr;gap:var(--s3);align-items:start;padding-block:var(--s4);border-bottom:1px solid var(--rule);font-weight:500;line-height:1.4}
 .tk{width:24px;height:24px;flex:none;color:var(--berfa)}
-.hb{background:var(--card);border:1px solid var(--rule);border-radius:var(--r1);padding:var(--s6)}
+.hb{background:var(--card);border-radius:var(--r1);padding:var(--s6);box-shadow:var(--card-sh)}
 .svc .hb>h2{font-size:clamp(24px,2.6vw,36px);letter-spacing:-.03em;line-height:1.1;margin-bottom:var(--s4)}
 .svc .hb>p+p{margin-top:var(--s3)}
 @media (min-width:900px){

@@ -85,7 +85,7 @@
     var o = new IntersectionObserver(function (e) { if (e[0].isIntersecting || e[0].boundingClientRect.top < 0) { el.classList.add('in'); o.disconnect(); } }, { rootMargin: '0px 0px -10% 0px' });
     o.observe(el.parentElement);
   });
-  $$('[data-rise],[data-lift],[data-count]').forEach(function (el) { io.observe(el); });
+  $$('[data-rise],[data-lift],[data-count],[data-draw]').forEach(function (el) { io.observe(el); });
   function count(el) {
     var to = parseFloat(el.getAttribute('data-count')), dp = (String(to).split('.')[1] || '').length, t0 = performance.now();
     (function f(t) { var p = B.clamp((t - t0) / 800, 0, 1), k = 1 - Math.pow(1 - p, 4); el.textContent = (to * k).toFixed(dp); if (p < 1) requestAnimationFrame(f); })(t0);
