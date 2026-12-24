@@ -12,14 +12,14 @@
 .sh .lk{color:inherit;font-weight:600;min-height:44px;display:inline-flex;align-items:center}
 /* soft dark patch behind the small trail, so it reads over a bright photo without darkening the rest */
 .crumb{position:relative}
-.crumb::before{content:"";position:absolute;z-index:-1;inset:-32px -40% -32px calc(var(--gutter)*-1);background:radial-gradient(ellipse 100% 50% at 0% 50%,var(--sh1) 45%,var(--sh2) 72%,var(--sh0));pointer-events:none}
+.crumb::before{content:"";position:absolute;z-index:-1;inset:-72px -40% -72px calc(var(--gutter)*-1);background:radial-gradient(ellipse 100% 50% at 0% 50%,var(--sb) 24%,var(--tb) 52%,var(--tc) 76%,var(--sh0));pointer-events:none}
 .crumb ol{list-style:none;display:flex;flex-wrap:wrap;align-items:center;gap:var(--s2);font-size:15px;font-weight:500}
 .crumb li{display:flex;align-items:center;gap:var(--s2);min-height:44px}
 .crumb li+li::before{content:"/";opacity:.6}
 .crumb a{display:inline-flex;align-items:center;min-height:44px;min-width:44px;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:4px}
 .crumb a:hover{text-decoration-thickness:2px}
 @media (min-width:900px){
-  .sh-bg::after{background:radial-gradient(ellipse 70% 76% at 0% 70%,var(--sh1),var(--sh2) 52%,var(--sh0)),linear-gradient(var(--sh1) 7%,var(--sh2) 15%,var(--sh0) 30%),linear-gradient(to top,var(--sh2) 10%,var(--sh0) 40%)}
+  .sh-bg::after{background:radial-gradient(ellipse 78% 62% at 0% 72%,var(--ta) 54%,var(--tb) 78%,var(--tc) 89%,var(--sh0)),linear-gradient(var(--sh1) 7%,var(--sh2) 15%,var(--sh0) 30%),linear-gradient(to top,var(--sh2) 10%,var(--sh0) 40%)}
   .sh-in{gap:var(--s5);padding-bottom:var(--s8)}
 }
 

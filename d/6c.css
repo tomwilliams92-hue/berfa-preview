@@ -40,3 +40,13 @@ html.has-js .d6c .pb.rest:not(:focus-within){transform:translateY(110%);visibili
 @media (min-width:900px){
   html[lang=cy] .d6c .end h2{font-size:clamp(40px,5.4vw,80px);max-width:10em}
 }
+
+/* desktop photo shading: flat and light under the words, gone past them. Checked against every photo: white text holds 3:1 large, 4.5:1 small. Welsh headline runs wider, so its shade does too */
+html[lang=cy]{--reach:82%}
+@media (min-width:900px){
+  .d6c .reel::after{background:radial-gradient(ellipse var(--reach) 56% at 0% 34%,var(--sa) 60%,var(--sb) 84%,var(--sc) 92%,var(--sh0)),linear-gradient(var(--sh1) 7%,var(--sh2) 15%,var(--sh0) 30%),linear-gradient(to top,var(--sh2) 10%,var(--sh0) 32%)}
+}
+@media (max-width:899px){
+  .d6c .reel::after{background:linear-gradient(var(--sh1) 18%,var(--sh2) 58%,var(--sh0) 76%),linear-gradient(to top,var(--sh1),var(--sh0) 30%)}
+}
+.d6c .end-c::after{background:linear-gradient(var(--sh1) 10%,var(--sh2) 60%,var(--sh0) 82%),linear-gradient(to top,var(--sh1),var(--sh0) 40%)}

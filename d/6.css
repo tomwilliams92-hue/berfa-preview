@@ -9,7 +9,7 @@
 /* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: R, the opening leans on stock gardens until Berfa's own photos arrive */
 :root{--paper:#F7F8F4;--ink:#1D241C;--muted:#4F584C;--lt:var(--berfa);--deep:#055711;--pale:#E1EEDB;--line:rgb(255 255 255/.75);--rule:#D5DACF;--card:#FFFFFF;--accent:var(--berfa);--accent-ink:var(--white);--focus:#0E3B12;
 --r1:20px;--r2:14px;--r3:8px;--pill:999px;--head:152px;--barh:80px;--on:#FFFFFF;--on2:#DCE8D9;
---sh1:rgb(8 26 9/.72);--sh2:rgb(8 26 9/.46);--sh0:rgb(8 26 9/0);--in-m:clamp(8px,1.7vw,24px)}
+--sh1:rgb(8 26 9/.72);--sh2:rgb(8 26 9/.46);--sh0:rgb(8 26 9/0);--sa:rgb(8 26 9/.57);--sb:rgb(8 26 9/.47);--sc:rgb(8 26 9/.21);--ta:rgb(8 26 9/.44);--tb:rgb(8 26 9/.36);--tc:rgb(8 26 9/.16);--reach:76%;--in-m:clamp(8px,1.7vw,24px)}
 html,body{overflow-x:clip}
 html{scroll-padding-top:calc(var(--barh) + 16px)}
 .hero,.end-c,.sv,.hd:not(.slim){--focus:var(--white)}
