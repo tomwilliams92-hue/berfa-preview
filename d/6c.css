@@ -29,12 +29,21 @@
 html.has-js .d6c .pb.rest:not(:focus-within){transform:translateY(110%);visibility:hidden}
 .nb{white-space:nowrap}
 
-/* Heading layout buttons on the preview bar (preview only) */
+/* Heading layout buttons (preview only): on the bar at each end of the page, and in a small panel that stays on screen between them */
 .hl-sw{display:inline-flex;align-items:center;gap:var(--s1)}
-.hl-sw .long{margin-right:var(--s2)}
-.hl-sw button{min-width:44px;justify-content:center;padding:0;border:0;background:none;font:inherit;font-weight:600;cursor:pointer;border-radius:var(--r3);box-shadow:inset 0 0 0 1px var(--line)}
+.hl-l{margin-right:var(--s1);white-space:nowrap}
+.hl-sw button{min-width:44px;min-height:44px;display:inline-flex;align-items:center;justify-content:center;padding:0;border:0;background:none;color:var(--white);font:inherit;font-weight:600;cursor:pointer;border-radius:var(--r3);box-shadow:inset 0 0 0 1px var(--line)}
 .hl-sw button[aria-pressed="true"]{background:var(--white);color:var(--charcoal)}
-@media (max-width:759px){.hl-sw{display:none}}
+@media (max-width:359px){.hl-bar .hl-l{display:none}}
+.hl-p{--focus:var(--white);position:fixed;z-index:45;left:var(--gutter);bottom:var(--s5);display:flex;align-items:center;gap:var(--s2) var(--s4);max-width:calc(100% - 2*var(--gutter));padding:var(--s2) var(--s4) var(--s2) var(--s3);border-radius:var(--r2);background:var(--charcoal);color:var(--white);font-size:14px;line-height:1.3;transition:transform .25s var(--in),opacity .25s var(--in)}
+.hl-p[hidden]{display:none}
+.hl-p:not(.on){transform:translateY(var(--s4));opacity:0;visibility:hidden;transition:transform .15s var(--out),opacity .15s var(--out),visibility 0s .15s}
+.hl-n{margin:0;color:inherit;font-size:inherit}
+/* phones: above the Call and Guide price bar */
+@media (max-width:899px){.hl-p{bottom:calc(80px + env(safe-area-inset-bottom))}}
+@media (max-width:759px){.hl-p{flex-direction:column;align-items:flex-start;padding:var(--s2) var(--s3)}.hl-p .hl-sw{width:100%}.hl-p .hl-l{margin-right:auto;padding-right:var(--s3)}}
+body:has(#quote :focus-within) .hl-p,body:has(:focus-visible:not([data-hl],h2)) .hl-p{visibility:hidden;opacity:0}
+@media (prefers-reduced-motion:reduce){.hl-p,.hl-p:not(.on){transition:none;transform:none}}
 
 /* Welsh headings run longer: keep the closing title to three */
 @media (min-width:900px){
