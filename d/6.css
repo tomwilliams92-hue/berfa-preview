@@ -117,21 +117,15 @@ main .lead{color:var(--ink)}
 .facts{display:flex;flex-wrap:wrap;gap:var(--s4) var(--s6);border-top:1px solid var(--rule);padding-top:var(--s5);align-items:center}
 .facts p{color:var(--ink);font-weight:600}
 @media (min-width:900px){.about-2{grid-template-columns:repeat(2,minmax(0,34em));justify-content:start}}
-/* Heading layouts. A: headings and copy start on the page edge. B adds the team photo beside the copy and is the default on 6c. C is the third option on the preview bar */
-.hl-b .about-p{display:block}
-.hl-c h2 .lt{display:inline}
-.hl-c main h2:has(.lt){font-size:clamp(32px,4.2vw,60px);line-height:1.06;text-wrap:balance}
+/* 6c shows the team photo beside the copy, under the full-width heading (Tom's pick, 24.12.2026) */
+.d6c .about-p{display:block}
 @media (min-width:900px){
-.hl-b .about,.hl-c .about{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--s8);align-items:start}
-.hl-b .about h2{grid-column:1/-1;grid-row:1}
-.hl-c .about{grid-template-rows:auto 1fr}
-.hl-c .about h2{grid-column:1;grid-row:1}
-.hl-b .about-p{grid-column:1;grid-row:2}
-.hl-b .about-t{grid-column:2;grid-row:2}
-.hl-c .about-t{grid-column:2;grid-row:1/span 2}
-.hl-b .about-2,.hl-c .about-2{grid-template-columns:minmax(0,1fr)}
-.hl-b .facts{grid-column:1/-1}
-.hl-c .facts{grid-column:1;grid-row:2;flex-direction:column;align-items:flex-start;gap:var(--s4)}
+.d6c .about{grid-template-columns:minmax(0,5fr) minmax(0,7fr);column-gap:var(--s8);align-items:start}
+.d6c .about h2{grid-column:1/-1;grid-row:1}
+.d6c .about-p{grid-column:1;grid-row:2}
+.d6c .about-t{grid-column:2;grid-row:2}
+.d6c .about-2{grid-template-columns:minmax(0,1fr)}
+.d6c .facts{grid-column:1/-1}
 }
 
 /* services: panels that stack */
